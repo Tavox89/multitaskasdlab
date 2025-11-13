@@ -91,10 +91,11 @@ struct TaskListView: View {
                     Label(L10n.addTask, systemImage: "plus")
                 }
             }
-
+#if !os(macOS)
             ToolbarItem(placement: .automatic) {
                 EditButton()
             }
+#endif
         }
         .sheet(isPresented: $showingNewTask) {
             NewTaskView(project: project, interactor: interactor) {

@@ -1,5 +1,6 @@
 import SwiftUI
 import AppKit
+import SwiftData
 
 @main
 struct MultiTaskASDLabApp: App {
@@ -25,6 +26,13 @@ struct MultiTaskASDLabApp: App {
                 .environmentObject(timerService)
         }
         .menuBarExtraStyle(.window)
+        .modelContainer(for: [
+            Project.self,
+            Task.self,
+            CheckListItem.self,
+            TimeEntry.self,
+            CommitLog.self
+        ])
     }
 }
 
